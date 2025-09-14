@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profil • Link in Bio</title>
+  <meta name="description" content="Profil singkat, lagu favorit, dan quote." />
+  <meta name="theme-color" content="#0f1116" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <header class="header">
+      <!-- Ganti src ke nama file gambar yang diupload; gunakan gambar terlampir -->
+      <img class="avatar" src="228cb97ca416a3d2d3ba5e26987ba4f4.jpg" alt="Foto profil" />
+      <h1 class="name">@tirxzz.c</h1>
+      <p class="tag">Moments Over Money.</p>
+    </header>
+
+    <section class="quote">
+      <p>“Family is where life begins and love never ends.”</p>
+    </section>
+
+    <section class="player">
+      <!-- Letakkan file audio di folder yang sama, misal song.mp3 -->
+      <audio id="music" preload="auto" controls loop>
+        <source src="Lil Peep - nuts (1).mp3" type="audio/mpeg" />
+        Browser tidak mendukung audio HTML5.
+      </audio>
+      <button class="btn" id		="playBtn">▶️ Putar / Jeda</button>
+    </section>
+
+    <footer class="foot">
+      <small>© 2025 • Dibuat dengan HTML+CSS</small>
+    </footer>
+  </main>
+
+  <script>
+    // Kontrol tombol custom agar tetap simpel
+    const audio = document.getElementById('music');
+    const btn = document.getElementById('playBtn');
+
+    // Coba autoplay saat load; beberapa device akan blok kecuali ada gesture
+    document.addEventListener('DOMContentLoaded', async () => {
+      try { await audio.play(); btn.textContent = '⏸️ Jeda'; } 
+      catch { /* autoplay diblokir, biarkan user menekan tombol */ }
+    });
+
+    btn.addEventListener('click', async () => {
+      if (audio.paused) { await audio.play(); btn.textContent = '⏸️ Jeda'; }
+      else { audio.pause(); btn.textContent = '▶️ Putar'; }
+    });
+  </script>
+</body>
+</html>
